@@ -1,0 +1,20 @@
+{
+  "name": "shipmyidea",
+  "interface": {
+    "displayName": "ShipMyIdea"
+  },
+  "plugins": [
+    {
+      "name": "shipmyidea",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shipmyidea"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

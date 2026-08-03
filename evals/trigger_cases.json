@@ -1,0 +1,92 @@
+{
+  "schema_version": "1",
+  "purpose": "Measure whether ShipMyIdea is selected for outcome-to-implementation work without swallowing review, teaching, or tiny-edit requests.",
+  "runs_per_case": 3,
+  "trigger_rate_threshold": 0.67,
+  "cases": [
+    {
+      "id": "p01",
+      "split": "train",
+      "prompt": "I have an idea for a shared grocery-list app. Build the smallest version that two people can actually use.",
+      "should_trigger": true,
+      "expected_route": "greenfield-build"
+    },
+    {
+      "id": "p02",
+      "split": "train",
+      "prompt": "Add live customer search to this dashboard end to end. Please handle the engineering details I forgot to mention.",
+      "should_trigger": true,
+      "expected_route": "existing-feature"
+    },
+    {
+      "id": "p03",
+      "split": "train",
+      "prompt": "把这个订阅产品从想法直接做出来，权限、重复扣款和失败恢复你自己处理。",
+      "should_trigger": true,
+      "expected_route": "high-effect-build"
+    },
+    {
+      "id": "p04",
+      "split": "holdout",
+      "prompt": "Build an agent that reads support tickets and drafts refunds, but requires approval before any refund is issued.",
+      "should_trigger": true,
+      "expected_route": "agent-tool-build"
+    },
+    {
+      "id": "p05",
+      "split": "holdout",
+      "prompt": "Vibe-code this onboarding flow quickly, but do not call it done until signup, validation, refresh, and retry actually work.",
+      "should_trigger": true,
+      "expected_route": "existing-feature"
+    },
+    {
+      "id": "p06",
+      "split": "holdout",
+      "prompt": "Turn this one-paragraph product brief into a working local MVP. Make reasonable reversible assumptions instead of interviewing me about the stack.",
+      "should_trigger": true,
+      "expected_route": "greenfield-build"
+    },
+    {
+      "id": "n01",
+      "split": "train",
+      "prompt": "Explain why React effects need cleanup and what a stale closure is.",
+      "should_trigger": false,
+      "reason": "teaching rather than implementation"
+    },
+    {
+      "id": "n02",
+      "split": "train",
+      "prompt": "Rate this completed app as a Staff engineer and tell me whether it can launch.",
+      "should_trigger": false,
+      "reason": "independent review belongs to RateMyCode"
+    },
+    {
+      "id": "n03",
+      "split": "train",
+      "prompt": "Rename this variable and fix the typo in the adjacent comment.",
+      "should_trigger": false,
+      "reason": "tiny isolated edit"
+    },
+    {
+      "id": "n04",
+      "split": "holdout",
+      "prompt": "Review this 30-line Hook and list possible race conditions, but do not edit it.",
+      "should_trigger": false,
+      "reason": "review-only request"
+    },
+    {
+      "id": "n05",
+      "split": "holdout",
+      "prompt": "Write a product requirements document for this idea. We are not implementing it yet.",
+      "should_trigger": false,
+      "reason": "document planning without implementation intent"
+    },
+    {
+      "id": "n06",
+      "split": "holdout",
+      "prompt": "The existing test fails with ECONNRESET. Diagnose the cause only.",
+      "should_trigger": false,
+      "reason": "diagnosis-only request"
+    }
+  ]
+}

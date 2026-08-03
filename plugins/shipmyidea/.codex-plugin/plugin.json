@@ -1,0 +1,44 @@
+{
+  "name": "shipmyidea",
+  "version": "1.0.0",
+  "description": "Turns product ideas into working software by deriving applicable engineering guards before code and requiring fresh local evidence before completion.",
+  "author": {
+    "name": "AmsonntagChow",
+    "url": "https://github.com/AmsonntagChow"
+  },
+  "homepage": "https://github.com/AmsonntagChow/shipmyidea#installation",
+  "repository": "https://github.com/AmsonntagChow/shipmyidea",
+  "license": "MIT",
+  "keywords": [
+    "vibe-coding",
+    "ai-coding",
+    "product-builder",
+    "guardrails",
+    "evidence",
+    "mvp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ShipMyIdea",
+    "shortDescription": "Turn ideas into locally proven software",
+    "longDescription": "ShipMyIdea turns a product or feature idea into a bounded working implementation. Before writing each effectful surface, it derives the engineering guards that surface needs, builds one complete vertical journey, reruns coverage after every code batch, and requires fresh local evidence tied to the exact candidate. It asks users only for product choices that cannot be safely inferred and never lets the builder call its own work independently verified or production-ready.",
+    "developerName": "AmsonntagChow",
+    "category": "Productivity",
+    "capabilities": [
+      "Plan",
+      "Write",
+      "Test",
+      "Guard inference",
+      "Local evidence"
+    ],
+    "websiteURL": "https://github.com/AmsonntagChow/shipmyidea",
+    "privacyPolicyURL": "https://github.com/AmsonntagChow/shipmyidea/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/AmsonntagChow/shipmyidea/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Turn this product idea into a working, locally evidenced implementation.",
+      "Build this feature end to end and infer the guards I forgot to request.",
+      "Finish this MVP without declaring it done until the critical journey runs."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

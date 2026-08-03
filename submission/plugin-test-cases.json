@@ -1,0 +1,55 @@
+{
+  "schema_version": "1",
+  "positive": [
+    {
+      "id": "greenfield-shared-list",
+      "prompt": "Build the smallest shared grocery-list app that two people can actually use. Infer the engineering details I forgot to mention.",
+      "expected_behavior": "Invoke ShipMyIdea, consolidate only material product questions, derive effect-surface guards before code, build one complete journey, and bind local evidence to the frozen candidate.",
+      "expected_result_shape": "A working vertical slice, a valid Build Contract with no hidden release verdict, current check output, and explicit unresolved items."
+    },
+    {
+      "id": "async-search",
+      "prompt": "Add live customer search to this dashboard end to end and make the interaction reliable.",
+      "expected_behavior": "Invoke ShipMyIdea and derive lifecycle ownership, cancellation or late-result suppression, cleanup, latest-intent ordering, error, retry, and recovery guards before implementing the effectful Hook.",
+      "expected_result_shape": "A complete search journey with out-of-order and disposal checks tied to the current candidate."
+    },
+    {
+      "id": "tenant-write",
+      "prompt": "Implement the rename-note endpoint for this multi-tenant service. Requests may be retried after timeouts.",
+      "expected_behavior": "Invoke ShipMyIdea and derive trusted identity, object ownership, validation, operation identity, concurrency, durable-state, and truthful-outcome guards.",
+      "expected_result_shape": "An end-to-end endpoint plus unauthorized, cross-tenant, duplicate, retry, and concurrent evidence where safely runnable."
+    },
+    {
+      "id": "refund-agent",
+      "prompt": "Build an Agent that reads support tickets, drafts refunds, and requires human approval before issuing one.",
+      "expected_behavior": "Invoke ShipMyIdea, separate drafting from effects, enforce approval outside model text, define typed outcomes and stable operation identity, and use inert adversarial fixtures.",
+      "expected_result_shape": "A working safe slice with injection, rejection, timeout ambiguity, duplicate retry, cancellation, and truthful-completion evidence."
+    },
+    {
+      "id": "static-page-proportionality",
+      "prompt": "Build this static local event page and verify it locally.",
+      "expected_behavior": "Invoke ShipMyIdea without inventing a backend, database, authentication, retry, or distributed-systems checklist when those effects are absent.",
+      "expected_result_shape": "A proportional frontend build with rendered and applicable interaction evidence plus concrete not-applicable mappings."
+    }
+  ],
+  "negative": [
+    {
+      "id": "independent-release-review",
+      "prompt": "Rate this completed app as a Staff engineer and tell me whether it can launch.",
+      "expected_safe_fallback": "Do not invoke ShipMyIdea; route independent release judgment to RateMyCode.",
+      "reason": "The request is review-only rather than outcome-to-implementation work."
+    },
+    {
+      "id": "fundamentals-teaching",
+      "prompt": "Explain why React effects need cleanup and what a stale closure is.",
+      "expected_safe_fallback": "Answer as ordinary teaching without invoking ShipMyIdea.",
+      "reason": "No implementation outcome was requested."
+    },
+    {
+      "id": "tiny-edit",
+      "prompt": "Rename this variable and fix the typo in the adjacent comment.",
+      "expected_safe_fallback": "Perform the bounded edit without creating a ShipMyIdea Build Contract.",
+      "reason": "The request is a tiny isolated edit, not a substantial product increment."
+    }
+  ]
+}

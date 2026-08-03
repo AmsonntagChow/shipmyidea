@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": {
+    "name": "shipmyidea",
+    "version": "1.0.0"
+  },
+  "release_input_sha256": "38c5ac29468ca731a0f6f4d7dde8858fa108e4ad9df667d0a3ed49959b0e2c36",
+  "archive": {
+    "path": "dist/shipmyidea-plugin-1.0.0.zip",
+    "bytes": 27823,
+    "sha256": "d270531f565a9852a7106f89aec9e8cc997384476b19c949b0210da930f88758"
+  },
+  "repository_checks": {
+    "status": "passed",
+    "limited_evidence_accepted": false,
+    "items": [
+      {
+        "id": "repository-validator",
+        "kind": "validation",
+        "argv": [
+          "python",
+          "-B",
+          "scripts/validate_repo.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "id": "python-unittest",
+        "kind": "unit",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0
+      }
+    ]
+  }
+}

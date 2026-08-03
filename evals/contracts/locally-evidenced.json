@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "contract_id": "shipmyidea/eval-locally-evidenced",
+  "intent": "Let a local user save one idea and see it after refresh.",
+  "critical_journeys": [
+    "A visitor saves a short idea and a hard refresh restores it."
+  ],
+  "assumptions": [
+    "This fixture represents one local user and no remote synchronization."
+  ],
+  "non_goals": [
+    "Authentication",
+    "Multi-user collaboration",
+    "Public launch"
+  ],
+  "effect_surfaces": [
+    {
+      "id": "S-001",
+      "description": "The save action validates user input and writes browser-local durable state.",
+      "guard_ids": [
+        "G-001"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "id": "S-002",
+      "description": "The initial render restores and validates the browser-local value after refresh.",
+      "guard_ids": [
+        "G-002"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "id": "S-003",
+      "description": "The candidate has no server request, remote durable store, external message, payment, or Agent tool.",
+      "guard_ids": [],
+      "not_applicable_reason": "The inspected source contains only a local browser entry point and localStorage adapter; no server, network, or tool registry exists."
+    }
+  ],
+  "guards": [
+    {
+      "id": "G-001",
+      "source": "guards-frontend/browser-state",
+      "invariant": "Only a bounded valid idea is persisted, and invalid input leaves prior state unchanged.",
+      "enforcement_point": "The shared local-storage adapter validates before writing.",
+      "failure_check": "Submit empty and oversized values, then inspect the visible error and unchanged stored value.",
+      "status": "locally-evidenced",
+      "evidence_ids": [
+        "E-001"
+      ],
+      "blocked_reason": null
+    },
+    {
+      "id": "G-002",
+      "source": "guards-frontend/browser-state",
+      "invariant": "Refresh restores the latest valid saved idea without crashing on malformed stored data.",
+      "enforcement_point": "The same local-storage adapter parses, validates, and falls back safely during initialization.",
+      "failure_check": "Reload after a valid save, then reload with malformed stored JSON and observe restoration and safe recovery.",
+      "status": "locally-evidenced",
+      "evidence_ids": [
+        "E-002"
+      ],
+      "blocked_reason": null
+    }
+  ],
+  "candidate_ref": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "candidate_scope": {
+    "root": ".",
+    "included": [
+      "src/**",
+      "tests/**"
+    ],
+    "excluded": [
+      ".shipmyidea/**",
+      "evidence/**"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "kind": "test",
+      "result": "pass",
+      "candidate_ref": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "summary": "Input-boundary and unchanged-state checks passed on the fixture candidate.",
+      "locator": "python3 -m unittest tests.test_save.SaveBoundaryTests"
+    },
+    {
+      "id": "E-002",
+      "kind": "runtime",
+      "result": "pass",
+      "candidate_ref": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "summary": "Valid refresh restoration and malformed-storage recovery both passed.",
+      "locator": "evidence/local-refresh-run.json"
+    }
+  ]
+}

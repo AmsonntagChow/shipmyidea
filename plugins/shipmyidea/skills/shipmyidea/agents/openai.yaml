@@ -1,0 +1,4 @@
+interface:
+  display_name: "ShipMyIdea"
+  short_description: "Turn ideas into locally proven software"
+  default_prompt: "Use $shipmyidea to turn this product idea into a working, locally evidenced implementation."

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "amsonntagchow-shipmyidea",
+  "description": "Claude Code plugins by AmsonntagChow.",
+  "owner": {
+    "name": "AmsonntagChow"
+  },
+  "plugins": [
+    {
+      "name": "shipmyidea",
+      "displayName": "ShipMyIdea",
+      "source": ".",
+      "version": "1.0.0",
+      "description": "Turns product ideas into working software by deriving applicable engineering guards before code and requiring fresh local evidence before completion.",
+      "author": {
+        "name": "AmsonntagChow"
+      },
+      "homepage": "https://github.com/AmsonntagChow/shipmyidea#installation",
+      "repository": "https://github.com/AmsonntagChow/shipmyidea",
+      "license": "MIT",
+      "category": "development",
+      "tags": [
+        "vibe-coding",
+        "ai-coding",
+        "product-builder",
+        "guardrails",
+        "evidence",
+        "mvp"
+      ]
+    }
+  ]
+}

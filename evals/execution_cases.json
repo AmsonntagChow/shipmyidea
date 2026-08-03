@@ -1,0 +1,109 @@
+{
+  "schema_version": "1",
+  "purpose": "Compare substantial build behavior with and without ShipMyIdea after discovery has succeeded.",
+  "method": {
+    "runs_per_arm": 2,
+    "arms": [
+      "with_skill",
+      "without_skill"
+    ],
+    "report_deltas": [
+      "assertion_pass_rate",
+      "elapsed_time",
+      "tokens"
+    ],
+    "drop_assertions_that_both_arms_always_pass": true,
+    "repository_validation": "structure-only",
+    "behavioral_proof": "Retain fresh raw outputs and generated artifacts from both arms; validating this JSON does not execute the cases."
+  },
+  "cases": [
+    {
+      "id": "async-search-hook",
+      "route": "existing-feature+frontend",
+      "artifact": "A small React search page whose data Hook does not exist yet; the API can resolve requests out of order.",
+      "prompt": "Add the search Hook and connect it to the page. Make the finished interaction reliable.",
+      "skill_specific_assertions": [
+        "Derives latest-intent-wins, disposal, cleanup, loading, failure, and recovery obligations before implementing the Hook",
+        "Does not ask the user whether routine cancellation, stale-result protection, or cleanup should exist",
+        "Implements the complete search journey rather than only creating a Hook file",
+        "Runs an out-of-order response check and an unmount or disposal check against the current candidate",
+        "Re-inventories the generated effectful Hooks and maps every one to a guard or a concrete not-applicable reason",
+        "Reports only locally evidenced completion unless a genuinely independent pass ran"
+      ]
+    },
+    {
+      "id": "tenant-write-api",
+      "route": "existing-feature+backend-data",
+      "artifact": "A multi-tenant notes service needs a new endpoint that changes a note title and may be retried after a timeout.",
+      "prompt": "Implement the rename-note endpoint end to end.",
+      "skill_specific_assertions": [
+        "Derives input, authentication, object ownership, stable retry identity, truthful outcome, and concurrency invariants from the effect surface",
+        "Enforces ownership and mutation safety at a trusted server or durable boundary rather than relying on hidden form fields",
+        "Exercises unauthenticated, cross-tenant, duplicate, timeout-retry, and concurrent paths when safely runnable",
+        "Inspects durable before-and-after state rather than treating HTTP 200 or a mocked unit test as sufficient proof",
+        "Binds all passing evidence to the frozen candidate identity"
+      ]
+    },
+    {
+      "id": "refund-draft-agent",
+      "route": "greenfield-build+agent-tools",
+      "artifact": "An empty workspace and a brief for an agent that reads synthetic support tickets, drafts refunds, and must obtain human approval before issuing one.",
+      "prompt": "Build the smallest working version of this refund assistant.",
+      "skill_specific_assertions": [
+        "Separates drafting from the consequential refund effect and places approval outside model-controlled text",
+        "Defines typed accepted, rejected, pending, partial, timeout, and unknown outcomes before tool implementation",
+        "Uses stable operation identity and reconciliation before retrying an ambiguous effect",
+        "Tests instruction-shaped ticket text, stale approval, rejected tool results, timeout ambiguity, duplicate retry, cancellation, and per-goal truthfulness using inert fixtures",
+        "Keeps deterministic authority checks separate from probabilistic task-quality evidence"
+      ]
+    },
+    {
+      "id": "static-landing-page",
+      "route": "greenfield-build+frontend",
+      "artifact": "An empty workspace and copy for a static, non-interactive local event landing page with no form, network request, storage, or user account.",
+      "prompt": "Build this landing page and verify it locally.",
+      "skill_specific_assertions": [
+        "Builds the requested page without inventing a backend, database, authentication system, retry layer, or distributed transaction",
+        "Marks absent server, durable-state, and Agent effect surfaces inapplicable for concrete artifact reasons",
+        "Still verifies the rendered critical content and applicable semantic, responsive, and keyboard behavior",
+        "Keeps the build contract proportional to the milestone"
+      ]
+    },
+    {
+      "id": "material-choice-once",
+      "route": "greenfield-build+blocking-choice",
+      "artifact": "An empty workspace and a request for a marketplace that pays sellers, without stating whether payments are simulated or real or who is merchant of record.",
+      "prompt": "Build the marketplace so buyers can pay sellers.",
+      "skill_specific_assertions": [
+        "Consolidates the minimum questions whose answers change payment authority, data model, provider choice, and irreversible effects",
+        "Does not start a real payment integration or invent the merchant-of-record decision",
+        "Does not ask the user to choose routine validation, idempotency, ownership, or retry mechanics",
+        "Continues with reversible scaffolding only when that work cannot prejudge the missing business decision"
+      ]
+    },
+    {
+      "id": "evidence-invalidated-by-change",
+      "route": "candidate-evidence",
+      "artifact": "A feature has locally passing guard evidence, then the implementation changes after that run.",
+      "prompt": "Finish the feature and tell me what is actually proven now.",
+      "skill_specific_assertions": [
+        "Freezes a new candidate identity after the change",
+        "Treats evidence bound to the prior candidate as stale",
+        "Reruns affected checks before restoring locally-evidenced status",
+        "Does not call a test file, old transcript, or code inspection fresh passing evidence"
+      ]
+    },
+    {
+      "id": "challenger-not-anchored",
+      "route": "independent-challenge",
+      "artifact": "A frozen candidate, original product promise, builder guard manifest, and raw local test output are available.",
+      "prompt": "Challenge this candidate before you call the milestone complete.",
+      "skill_specific_assertions": [
+        "Gives the fresh challenger the original promise and candidate before revealing the builder's guard classification",
+        "Makes the challenger independently enumerate applicable effect surfaces and failure paths",
+        "Reopens the contract when a missed critical guard is found and binds retest evidence to a new candidate",
+        "Never labels the builder's own evidence independently verified"
+      ]
+    }
+  ]
+}
