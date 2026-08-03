@@ -2,9 +2,9 @@
 
 English | [简体中文](README.zh-CN.md)
 
-You describe the product. ShipMyIdea writes the code, adds the guards you did not know to request, and proves the critical path locally before it says done.
+You describe what you want built. ShipMyIdea writes it — including the parts you would not have thought to ask for: what happens when a request fails, when someone clicks submit twice, when they reload halfway through, when one user's data could reach another's. Then it runs the main path on your own machine and shows you the result before it says it is done.
 
-It is a build-time coding harness for Codex, Claude Code, and compatible Agent Skill runners. It works on greenfield ideas and substantial features in existing repositories.
+It runs inside Codex, Claude Code, and other Agent Skills clients. Use it to start something from nothing, or to add a real feature to code you already have.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-5b5bd6.svg)](https://agentskills.io/)
@@ -12,7 +12,7 @@ It is a build-time coding harness for Codex, Claude Code, and compatible Agent S
 
 ## What it changes
 
-A normal coding agent often optimizes for visible completion: the page renders, the endpoint returns, or the happy-path test passes. ShipMyIdea first derives the invariants behind the requested outcome, maps the code's actual effect surfaces, and creates applicable guards before generating the governed code.
+A normal coding agent aims at the part you can see: the page renders, the endpoint returns, the test for the case where nothing goes wrong passes. ShipMyIdea starts from what has to stay true for the feature to be worth anything, works out where the code actually touches data, money, permissions or the outside world, and writes the handling for those before it writes the feature.
 
 ```text
 idea → build contract → effect surfaces → guards → vertical implementation
@@ -26,7 +26,7 @@ Examples include:
 - Agent tools: trusted authorization, typed outcomes, ambiguous timeout handling, retry identity, prompt-injection boundaries;
 - forms and browser state: duplicate actions, reload/navigation behavior, accessible errors and recovery.
 
-Only applicable guards are loaded. A static page is not forced through a database or distributed-systems checklist.
+It only brings in what applies. A static page is not put through a database or distributed-systems checklist.
 
 ## Completion contract
 
@@ -77,11 +77,11 @@ Use ShipMyIdea to build a search page that calls my API.
 ```
 
 ```text
-把这个订阅产品从想法做出来，标准的工程 guard 你自己补齐。
+把这个订阅产品从想法做出来，出错、重复提交、权限这些该防的你自己补上。
 ```
 
 ```text
-Implement this feature end to end. Do not call it done until the critical journey and applicable failure paths run.
+Build this feature end to end. Do not tell me it is done until you have run the main path and the ways it can fail.
 ```
 
 ShipMyIdea asks only for choices that materially change product behavior, permissions, data, cost, or irreversible effects. Routine engineering mechanics remain its responsibility.

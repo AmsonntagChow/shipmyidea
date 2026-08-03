@@ -2,9 +2,9 @@
 
 [English](README.md) | 简体中文
 
-你只管说想做什么。ShipMyIdea 负责写代码、补上你不知道要提的工程 guard，并在说“做完了”之前，用本地证据跑通关键路径。
+你说想做什么，ShipMyIdea 把它写出来 —— 连你想不到要提的那部分一起写：请求失败了怎么办、有人手快点了两下提交怎么办、做到一半刷新了怎么办、这个用户会不会读到别人的数据。写完它会在你自己的机器上把主流程跑一遍，把结果给你看，然后才说做完了。
 
-它是面向 Codex、Claude Code 和兼容 Agent Skill 运行器的生成期 coding harness，既可以从一个想法开始，也可以在现有项目里完成一个端到端功能。
+它跑在 Codex、Claude Code 和其他 Agent Skills 客户端里。从零开始做一个东西可以用，在已有的代码上加一个真功能也可以用。
 
 [![MIT License](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-5b5bd6.svg)](https://agentskills.io/)
@@ -12,7 +12,7 @@
 
 ## 它解决什么
 
-普通 coding agent 容易把“页面出现了”“接口返回了”“happy path 测试绿了”当成完成。ShipMyIdea 会先从产品目标推导必须成立的不变量，识别代码实际产生的副作用表面，再在生成对应代码之前建立必要 guard。
+普通 coding agent 盯的是你看得见的那部分：页面出来了、接口返回了、一切顺利那条路的测试绿了。ShipMyIdea 先想清楚这个功能要成立必须一直为真的是什么，再找出代码到底在哪些地方碰到了数据、钱、权限和外部系统，把这些地方该防的先写好，然后才写功能本身。
 
 ```text
 想法 → 构建合同 → 副作用表面 → 必要 guards → 垂直实现
@@ -26,14 +26,14 @@
 - Agent Tool：可信授权、明确结果状态、超时歧义、重试身份和提示注入边界；
 - 表单与浏览器状态：重复操作、刷新/导航、无障碍错误提示与恢复。
 
-只加载实际适用的 guard。一个静态页面不会被强迫检查数据库事务或分布式系统。
+只带进用得上的那些。一个静态页面不会被拉去过一遍数据库事务或分布式系统的清单。
 
 ## 完成合同
 
 ShipMyIdea 在实现前保存一份很轻的 Build Contract，并在每批代码后重新核对。建造者只能报告：
 
 - `derived`：已经在写代码前推导；
-- `implemented`：guard 已经实现，但证据未完成；
+- `implemented`：该防的都写进去了，但证据还没跑完；
 - `locally-evidenced`：当前候选版本上的本地检查通过；
 - `blocked`：缺少决定、环境或可运行证据。
 
@@ -77,11 +77,11 @@ codex plugin add shipmyidea@shipmyidea
 ```
 
 ```text
-把这个订阅产品从想法做出来，标准的工程 guard 你自己补齐。
+把这个订阅产品从想法做出来，出错、重复提交、权限这些该防的你自己补上。
 ```
 
 ```text
-把这个功能完整实现，关键路径和适用的失败场景没跑通之前不要说完成。
+把这个功能完整做出来。主流程和它可能出错的地方没有真跑过之前，别跟我说做完了。
 ```
 
 ShipMyIdea 只会询问真正改变产品行为、权限、数据、成本或不可逆副作用的选择。cleanup、验证、ownership、重试等常规工程责任不应推给用户。
