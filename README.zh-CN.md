@@ -1,10 +1,14 @@
 # ShipMyIdea
 
-[English](README.md) · [MIT 协议](LICENSE)
+[English](README.md) | 简体中文
 
 你只管说想做什么。ShipMyIdea 负责写代码、补上你不知道要提的工程 guard，并在说“做完了”之前，用本地证据跑通关键路径。
 
 它是面向 Codex、Claude Code 和兼容 Agent Skill 运行器的生成期 coding harness，既可以从一个想法开始，也可以在现有项目里完成一个端到端功能。
+
+[![MIT License](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-5b5bd6.svg)](https://agentskills.io/)
+[![skills.sh](https://skills.sh/b/AmsonntagChow/shipmyidea)](https://skills.sh/amsonntagchow/shipmyidea/shipmyidea)
 
 ## 它解决什么
 

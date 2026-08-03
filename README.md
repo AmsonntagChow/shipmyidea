@@ -1,10 +1,14 @@
 # ShipMyIdea
 
-[中文](README.zh-CN.md) · [MIT License](LICENSE)
+English | [简体中文](README.zh-CN.md)
 
 You describe the product. ShipMyIdea writes the code, adds the guards you did not know to request, and proves the critical path locally before it says done.
 
 It is a build-time coding harness for Codex, Claude Code, and compatible Agent Skill runners. It works on greenfield ideas and substantial features in existing repositories.
+
+[![MIT License](https://img.shields.io/badge/license-MIT-2f855a.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-5b5bd6.svg)](https://agentskills.io/)
+[![skills.sh](https://skills.sh/b/AmsonntagChow/shipmyidea)](https://skills.sh/amsonntagchow/shipmyidea/shipmyidea)
 
 ## What it changes
 
